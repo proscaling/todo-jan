@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProScaling To-do</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: #e8e0d0; font-family: 'DM Mono', monospace; min-height: 100vh; padding: 48px 32px; }
+  .header { border-bottom: 1px solid #2a2418; padding-bottom: 32px; margin-bottom: 48px; }
+  .label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8a7a5a; text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: #f0e6c8; line-height: 1.1; }
+  h1 em { font-style: italic; color: #c9a84c; }
+  .meta { margin-top: 16px; font-size: 11px; color: #5a5040; letter-spacing: 0.1em; }
+  .phase { margin-bottom: 48px; }
+  .phase-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .phase-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: #2a2418; line-height: 1; min-width: 36px; }
+  .phase-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #c9a84c; letter-spacing: 0.05em; }
+  .phase-sub { font-size: 10px; color: #5a5040; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
+  .todo-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; border: 1px solid #1a1610; background: #0d0d0a; margin-bottom: 8px; cursor: pointer; transition: border-color 0.2s, background 0.2s; border-radius: 2px; }
+  .todo-item:hover { border-color: #3a2e1a; background: #111008; }
+  .todo-item.done { opacity: 0.45; }
+  .todo-item.done .todo-text { text-decoration: line-through; color: #4a4030; }
+  .checkbox { width: 16px; height: 16px; border: 1px solid #3a3020; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .todo-item.done .checkbox { background: #c9a84c22; border-color: #c9a84c55; }
+  .checkmark { color: #c9a84c; font-size: 10px; display: none; }
+  .todo-item.done .checkmark { display: block; }
+  .todo-content { flex: 1; }
+  .todo-text { font-size: 13px; color: #d4c8a8; line-height: 1.5; font-family: 'DM Mono', monospace; font-weight: 400; }
+  .todo-note { font-size: 11px; color: #5a5040; margin-top: 4px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 13px; }
+  .todo-owner { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 2px 8px; border: 1px solid; flex-shrink: 0; margin-top: 2px; border-radius: 1px; }
+  .owner-jan { color: #7a9abf; border-color: #7a9abf44; background: #7a9abf0a; }
+  .owner-niclas { color: #bf9a7a; border-color: #bf9a7a44; background: #bf9a7a0a; }
+  .owner-both { color: #a8bf7a; border-color: #a8bf7a44; background: #a8bf7a0a; }
+  .divider { height: 1px; background: #1a1610; margin: 40px 0; }
+  .progress-bar-wrap { margin-top: 48px; padding-top: 32px; border-top: 1px solid #1a1610; }
+  .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-text { font-size: 11px; color: #5a5040; letter-spacing: 0.1em; text-transform: uppercase; }
+  .progress-count { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #c9a84c; }
+  .progress-bar { height: 2px; background: #1a1610; border-radius: 1px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #c9a84c, #e8c96a); transition: width 0.4s ease; border-radius: 1px; }
+  .priority-badge { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9a84c; border: 1px solid #c9a84c33; padding: 1px 6px; margin-left: 8px; border-radius: 1px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="label">ProScaling GmbH · Stand März 2026</div>
+  <h1>Funnel Launch <em>To-do</em></h1>
+  <div class="meta">NICLAS STOCK & JAN ORTMÜLLER · VERTRAULICH · ZIEL: ERSTER KUNDE IN 30 TAGEN</div>
+</div>
+<div class="phase">
+  <div class="phase-header"><div class="phase-num">1</div><div><div class="phase-title">Videos schneiden</div><div class="phase-sub">Fundament für alles andere · Zuerst</div></div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL schneiden <span class="priority-badge">Prio 1</span></div><div class="todo-note">12 bis 18 Min. Büro-Setup. Hook, Schmerz, Story, Methode, Ergebnisse, Angebot, CTA. Testimonial-Clips einschneiden: Patrick, Lea, Jannis, Ares & Katharina.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankevideo schneiden</div><div class="todo-note">3 bis 5 Min. Pre-Close Video. Niclas. Büro-Setup. Script liegt vor.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Creatives schneiden</div><div class="todo-note">5 Angles. Alle 9:16 für Reels + 1:1 für Feed. Ein Take, kein Teleprompter. Zuerst: Der Spiegel und Job vs. Business.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+</div>
+<div class="divider"></div>
+<div class="phase">
+  <div class="phase-header"><div class="phase-num">2</div><div><div class="phase-title">Funnel-Kommunikation anpassen</div><div class="phase-sub">Alle Seiten auf VSL-Sprache ausrichten</div></div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Startseite (Optin) auf VSL-Kommunikation abstimmen</div><div class="todo-note">Headline, Subline, CTA und Social Proof müssen dieselbe Sprache sprechen wie der VSL.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL-Seite in Onepage finalisieren</div><div class="todo-note">VSL einbinden (Vimeo oder Wistia). CTA-Button direkt unter dem Video zum iClosed-Buchungslink.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankeseite finalisieren und Dankevideo einbinden</div><div class="todo-note">Dankevideo direkt abspielen. 3 Testimonial-Videos darunter. Dringlichkeit: Begrenzte Plätze.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Gespräch-Buchen-Seite prüfen</div><div class="todo-note">iClosed korrekt eingebunden. Qualifizierungsfragen aktiv. Alle 3 Buchungslinks funktionsfähig.</div></div><div class="todo-owner owner-both">Beide</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Terminseite einbinden <span class="priority-badge">Prio 1</span></div><div class="todo-note">Alle 3 neuen Buchungslinks auf der Terminseite austauschen und testen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Dankeseite einbinden</div><div class="todo-note">Dankeseite auf neue Links prüfen und aktualisieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zapier-Automatisierungen auf neue iClosed Events prüfen</div><div class="todo-note">Alle Zaps durchgehen. Alte Event-IDs ersetzen. Testbuchung durchführen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+</div>
+<div class="divider"></div>
+<div class="phase">
+  <div class="phase-header"><div class="phase-num">3</div><div><div class="phase-title">Split-Test über Short.io einrichten</div><div class="phase-sub">2 VSL-Seiten gegeneinander testen</div></div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zweite VSL-Variante bauen</div><div class="todo-note">Variante A: aktuelle Seite. Variante B: anderer Headline-Angle oder anderer VSL-Einstieg.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Split-Test in Short.io konfigurieren</div><div class="todo-note">50/50 Split. Diesen Link in alle Ads verwenden.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+</div>
+<div class="divider"></div>
+<div class="phase">
+  <div class="phase-header"><div class="phase-num">4</div><div><div class="phase-title">KlickTipp aufbauen</div><div class="phase-sub">Enterprise Version · E-Mail-Automation</div></div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">KlickTipp Enterprise Account einrichten</div><div class="todo-note">Domain verifizieren, Absenderadresse einrichten, Tracking-Pixel im Funnel hinterlegen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Optin-Formular mit KlickTipp verbinden</div><div class="todo-note">Jede Eintragung landet automatisch in der richtigen Liste. Double-Opt-in konfigurieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">10-Mail-Sequenz (30 Tage) in KlickTipp einpflegen</div><div class="todo-note">Timing: Tag 1, 2, 3, 5, 7, 10, 14, 16, 21, 30.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Automatisierung testen: Optin bis E-Mail</div><div class="todo-note">Testlead eintragen und prüfen ob Sequenz korrekt ausgelöst wird.</div></div><div class="todo-owner owner-both">Beide</div></div>
+</div>
+<div class="divider"></div>
+<div class="phase">
+  <div class="phase-header"><div class="phase-num">5</div><div><div class="phase-title">Ads aufsetzen und live schalten</div><div class="phase-sub">Letzter Schritt · Erst wenn alles andere steht</div></div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Copy für alle 5 Angles schreiben</div><div class="todo-note">Primärtext, Headline, Description. Zuerst Angle 1 und Angle 2.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Meta-Kampagne aufsetzen</div><div class="todo-note">Ziel: Lead-Generierung. Zielgruppe: Coaches, Consultants, Agenturen DACH.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Funnel komplett durchtesten bevor Ads live gehen</div><div class="todo-note">Kein einziger Euro in Ads bevor das sitzt.</div></div><div class="todo-owner owner-both">Beide</div></div>
+  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ads live schalten</div><div class="todo-note">Zuerst mit den 2 stärksten Angles starten. Nach 3 bis 5 Tagen erste Auswertung.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-label"><span class="progress-text">Fortschritt</span><span class="progress-count" id="count">0 / 17</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="fill" style="width: 0%"></div></div>
+</div>
+<script>
+  const total = document.querySelectorAll('.todo-item').length;
+  document.getElementById('count').textContent = '0 / ' + total;
+  function toggle(el) {
+    el.classList.toggle('done');
+    const done = document.querySelectorAll('.todo-item.done').length;
+    document.getElementById('count').textContent = done + ' / ' + total;
+    document.getElementById('fill').style.width = (done / total * 100) + '%';
+  }
+</script>
+</body>
+</html>
