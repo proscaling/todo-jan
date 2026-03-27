@@ -9,11 +9,15 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #0f0e0b; color: #f0ead8; font-family: 'Inter', sans-serif; min-height: 100vh; padding: 56px 40px; max-width: 860px; margin: 0 auto; }
-  .header { border-bottom: 1px solid #2a2418; padding-bottom: 36px; margin-bottom: 56px; }
+  .header { border-bottom: 1px solid #2a2418; padding-bottom: 36px; margin-bottom: 40px; }
   .label { font-size: 11px; letter-spacing: 0.2em; color: #8a7a5a; text-transform: uppercase; margin-bottom: 14px; }
   h1 { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: #f5edd5; line-height: 1.1; }
   h1 em { font-style: italic; color: #c9a84c; }
   .meta { margin-top: 18px; font-size: 12px; color: #6a6050; letter-spacing: 0.12em; }
+  .filters { display: flex; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+  .filter-btn { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; padding: 8px 18px; border: 1px solid #2a2418; background: transparent; color: #7a6a4a; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+  .filter-btn:hover { border-color: #4a3e28; color: #c9a84c; }
+  .filter-btn.active { border-color: #c9a84c; color: #c9a84c; background: #c9a84c0d; }
   .phase { margin-bottom: 52px; }
   .phase-header { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
   .phase-num { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; color: #3a3020; line-height: 1; min-width: 40px; }
@@ -23,14 +27,15 @@
   .todo-item:hover { border-color: #3a2e1a; background: #161410; }
   .todo-item.done { opacity: 0.4; }
   .todo-item.done .todo-text { text-decoration: line-through; color: #5a5040; }
+  .todo-item.hidden { display: none; }
   .checkbox { width: 18px; height: 18px; border: 1.5px solid #4a3e28; flex-shrink: 0; margin-top: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 2px; }
   .todo-item.done .checkbox { background: #c9a84c22; border-color: #c9a84c88; }
   .checkmark { color: #c9a84c; font-size: 11px; display: none; }
   .todo-item.done .checkmark { display: block; }
   .todo-content { flex: 1; }
-  .todo-text { font-size: 15px; color: #ede5cc; line-height: 1.6; font-weight: 400; }
-  .todo-note { color: #7a6e52; margin-top: 6px; font-style: italic; font-family: 'Cormorant Garamond', serif; line-height: 1.6; font-size: 15px; }
-  .todo-owner { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border: 1px solid; flex-shrink: 0; margin-top: 3px; border-radius: 2px; }
+  .todo-text { font-size: 15px; color: #ede5cc; line-height: 1.6; font-weight: 500; font-family: 'Inter', sans-serif; }
+  .todo-note { font-family: 'Inter', sans-serif; font-size: 13px; color: #9a8e76; line-height: 1.65; margin-top: 6px; font-weight: 400; }
+  .todo-owner { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border: 1px solid; flex-shrink: 0; margin-top: 3px; border-radius: 2px; font-weight: 500; }
   .owner-jan { color: #7a9abf; border-color: #7a9abf55; background: #7a9abf0d; }
   .owner-niclas { color: #bf9a7a; border-color: #bf9a7a55; background: #bf9a7a0d; }
   .owner-both { color: #a8bf7a; border-color: #a8bf7a55; background: #a8bf7a0d; }
@@ -50,44 +55,49 @@
   <h1>Funnel Launch <em>To-do</em></h1>
   <div class="meta">NICLAS STOCK & JAN ORTMÜLLER · VERTRAULICH · ZIEL: ERSTER KUNDE IN 30 TAGEN</div>
 </div>
-<div class="phase">
+<div class="filters">
+  <button class="filter-btn active" onclick="setFilter('all', this)">Alle Aufgaben</button>
+  <button class="filter-btn" onclick="setFilter('jan', this)">Aufgaben Jan</button>
+  <button class="filter-btn" onclick="setFilter('niclas', this)">Aufgaben Niclas</button>
+</div>
+<div class="phase" data-phase="1">
   <div class="phase-header"><div class="phase-num">1</div><div><div class="phase-title">Videos schneiden</div><div class="phase-sub">Fundament für alles andere · Zuerst</div></div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL schneiden <span class="priority-badge">Prio 1</span></div><div class="todo-note">12 bis 18 Min. Büro-Setup. Hook, Schmerz, Story, Methode, Ergebnisse, Angebot, CTA. Testimonial-Clips einschneiden: Patrick, Lea, Jannis, Ares & Katharina.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankevideo schneiden</div><div class="todo-note">3 bis 5 Min. Pre-Close Video. Niclas. Büro-Setup. Script liegt vor.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Creatives schneiden</div><div class="todo-note">5 Angles. Alle 9:16 für Reels + 1:1 für Feed. Ein Take, kein Teleprompter. Zuerst: Der Spiegel und Job vs. Business.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL schneiden <span class="priority-badge">Prio 1</span></div><div class="todo-note">12 bis 18 Min. Büro-Setup. Hook, Schmerz, Story, Methode, Ergebnisse, Angebot, CTA. Testimonial-Clips einschneiden: Patrick, Lea, Jannis, Ares & Katharina.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankevideo schneiden</div><div class="todo-note">3 bis 5 Min. Pre-Close Video. Niclas. Büro-Setup. Script liegt vor.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Creatives schneiden</div><div class="todo-note">5 Angles. Alle 9:16 für Reels + 1:1 für Feed. Ein Take, kein Teleprompter. Zuerst: Der Spiegel und Job vs. Business.</div></div><div class="todo-owner owner-jan">Jan</div></div>
 </div>
 <div class="divider"></div>
-<div class="phase">
+<div class="phase" data-phase="2">
   <div class="phase-header"><div class="phase-num">2</div><div><div class="phase-title">Funnel-Kommunikation anpassen</div><div class="phase-sub">Alle Seiten auf VSL-Sprache ausrichten</div></div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Startseite (Optin) auf VSL-Kommunikation abstimmen</div><div class="todo-note">Headline, Subline, CTA und Social Proof müssen dieselbe Sprache sprechen wie der VSL. Kein Bruch zwischen Ad, Optin und Video.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL-Seite in Onepage finalisieren</div><div class="todo-note">VSL einbinden (Vimeo oder Wistia). CTA-Button direkt unter dem Video zum iClosed-Buchungslink.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankeseite finalisieren und Dankevideo einbinden</div><div class="todo-note">Dankevideo direkt abspielen. 3 Testimonial-Videos darunter. Dringlichkeit: Begrenzte Plätze. iClosed-Link sichtbar halten.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Gespräch-Buchen-Seite prüfen</div><div class="todo-note">iClosed korrekt eingebunden. Qualifizierungsfragen aktiv. Alle 3 Buchungslinks funktionsfähig.</div></div><div class="todo-owner owner-both">Beide</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Terminseite einbinden <span class="priority-badge">Prio 1</span></div><div class="todo-note">Niclas hat alle Event-Termine in iClosed geändert. Alle 3 neuen Buchungslinks auf der Terminseite austauschen und testen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Dankeseite einbinden</div><div class="todo-note">Dankeseite auf neue Links prüfen und aktualisieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zapier-Automatisierungen auf neue iClosed Events prüfen</div><div class="todo-note">Alle Zaps die auf iClosed-Events triggern durchgehen. Alte Event-IDs ersetzen. Testbuchung durchführen und prüfen ob Trigger korrekt feuern.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Startseite (Optin) auf VSL-Kommunikation abstimmen</div><div class="todo-note">Headline, Subline, CTA und Social Proof müssen dieselbe Sprache sprechen wie der VSL. Kein Bruch zwischen Ad, Optin und Video.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">VSL-Seite in Onepage finalisieren</div><div class="todo-note">VSL einbinden (Vimeo oder Wistia). CTA-Button direkt unter dem Video zum iClosed-Buchungslink.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Dankeseite finalisieren und Dankevideo einbinden</div><div class="todo-note">Dankevideo direkt abspielen. 3 Testimonial-Videos darunter. Dringlichkeit: Begrenzte Plätze. iClosed-Link sichtbar halten.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="both" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Gespräch-Buchen-Seite prüfen</div><div class="todo-note">iClosed korrekt eingebunden. Qualifizierungsfragen aktiv. Alle 3 Buchungslinks funktionsfähig.</div></div><div class="todo-owner owner-both">Beide</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Terminseite einbinden <span class="priority-badge">Prio 1</span></div><div class="todo-note">Niclas hat alle Event-Termine in iClosed geändert. Alle 3 neuen Buchungslinks auf der Terminseite austauschen und testen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Neue iClosed Event-Links auf Dankeseite einbinden</div><div class="todo-note">Dankeseite auf neue Links prüfen und aktualisieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zapier-Automatisierungen auf neue iClosed Events prüfen</div><div class="todo-note">Alle Zaps die auf iClosed-Events triggern durchgehen. Alte Event-IDs ersetzen. Testbuchung durchführen und prüfen ob Trigger korrekt feuern.</div></div><div class="todo-owner owner-jan">Jan</div></div>
 </div>
 <div class="divider"></div>
-<div class="phase">
+<div class="phase" data-phase="3">
   <div class="phase-header"><div class="phase-num">3</div><div><div class="phase-title">Split-Test über Short.io einrichten</div><div class="phase-sub">2 VSL-Seiten gegeneinander testen</div></div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zweite VSL-Variante bauen</div><div class="todo-note">Variante A: aktuelle Seite. Variante B: anderer Headline-Angle oder anderer VSL-Einstieg. Erst testen wenn VSL steht.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Split-Test in Short.io konfigurieren</div><div class="todo-note">50/50 Split. Einen Short.io-Link erstellen der Traffic gleichmäßig auf beide VSL-Seiten verteilt. Diesen Link in alle Ads verwenden.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Zweite VSL-Variante bauen</div><div class="todo-note">Variante A: aktuelle Seite. Variante B: anderer Headline-Angle oder anderer VSL-Einstieg. Erst testen wenn VSL steht.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Split-Test in Short.io konfigurieren</div><div class="todo-note">50/50 Split. Einen Short.io-Link erstellen der Traffic gleichmäßig auf beide VSL-Seiten verteilt. Diesen Link in alle Ads verwenden.</div></div><div class="todo-owner owner-jan">Jan</div></div>
 </div>
 <div class="divider"></div>
-<div class="phase">
+<div class="phase" data-phase="4">
   <div class="phase-header"><div class="phase-num">4</div><div><div class="phase-title">KlickTipp aufbauen</div><div class="phase-sub">Enterprise Version · E-Mail-Automation</div></div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">KlickTipp Enterprise Account einrichten</div><div class="todo-note">Domain verifizieren, Absenderadresse einrichten, Tracking-Pixel im Funnel hinterlegen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Optin-Formular mit KlickTipp verbinden</div><div class="todo-note">Jede Eintragung landet automatisch in der richtigen Liste. Double-Opt-in konfigurieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">10-Mail-Sequenz (30 Tage) in KlickTipp einpflegen</div><div class="todo-note">Für alle Leads die sich nicht selbst einbuchen. Scripts liegen im System-Dokument vor. Timing: Tag 1, 2, 3, 5, 7, 10, 14, 16, 21, 30.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Automatisierung testen: Optin bis E-Mail</div><div class="todo-note">Testlead eintragen und prüfen ob Sequenz korrekt ausgelöst wird.</div></div><div class="todo-owner owner-both">Beide</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">KlickTipp Enterprise Account einrichten</div><div class="todo-note">Domain verifizieren, Absenderadresse einrichten, Tracking-Pixel im Funnel hinterlegen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Optin-Formular mit KlickTipp verbinden</div><div class="todo-note">Jede Eintragung landet automatisch in der richtigen Liste. Double-Opt-in konfigurieren.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">10-Mail-Sequenz (30 Tage) in KlickTipp einpflegen</div><div class="todo-note">Für alle Leads die sich nicht selbst einbuchen. Scripts liegen im System-Dokument vor. Timing: Tag 1, 2, 3, 5, 7, 10, 14, 16, 21, 30.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="both" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Automatisierung testen: Optin bis E-Mail</div><div class="todo-note">Testlead eintragen und prüfen ob Sequenz korrekt ausgelöst wird.</div></div><div class="todo-owner owner-both">Beide</div></div>
 </div>
 <div class="divider"></div>
-<div class="phase">
+<div class="phase" data-phase="5">
   <div class="phase-header"><div class="phase-num">5</div><div><div class="phase-title">Ads aufsetzen und live schalten</div><div class="phase-sub">Letzter Schritt · Erst wenn alles andere steht</div></div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Copy für alle 5 Angles schreiben</div><div class="todo-note">Primärtext, Headline, Description. Zuerst Angle 1 (Der Spiegel) und Angle 2 (Job vs. Business). Sprache 1:1 aus dem VSL.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Meta-Kampagne aufsetzen</div><div class="todo-note">Ziel: Lead-Generierung. Zielgruppe: Coaches, Consultants, Agenturen DACH. Interessen und Lookalikes definieren. Budget festlegen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Funnel komplett durchtesten bevor Ads live gehen</div><div class="todo-note">Optin, VSL, Buchung, Dankeseite, KlickTipp-Trigger, iClosed-Qualifizierung. Kein einziger Euro in Ads bevor das sitzt.</div></div><div class="todo-owner owner-both">Beide</div></div>
-  <div class="todo-item" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ads live schalten</div><div class="todo-note">Zuerst mit den 2 stärksten Angles starten. Nach 3 bis 5 Tagen erste Auswertung. Dann skalieren oder drehen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ad-Copy für alle 5 Angles schreiben</div><div class="todo-note">Primärtext, Headline, Description. Zuerst Angle 1 (Der Spiegel) und Angle 2 (Job vs. Business). Sprache 1:1 aus dem VSL.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Meta-Kampagne aufsetzen</div><div class="todo-note">Ziel: Lead-Generierung. Zielgruppe: Coaches, Consultants, Agenturen DACH. Interessen und Lookalikes definieren. Budget festlegen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
+  <div class="todo-item" data-owner="both" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Funnel komplett durchtesten bevor Ads live gehen</div><div class="todo-note">Optin, VSL, Buchung, Dankeseite, KlickTipp-Trigger, iClosed-Qualifizierung. Kein einziger Euro in Ads bevor das sitzt.</div></div><div class="todo-owner owner-both">Beide</div></div>
+  <div class="todo-item" data-owner="jan" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><div class="todo-content"><div class="todo-text">Ads live schalten</div><div class="todo-note">Zuerst mit den 2 stärksten Angles starten. Nach 3 bis 5 Tagen erste Auswertung. Dann skalieren oder drehen.</div></div><div class="todo-owner owner-jan">Jan</div></div>
 </div>
 <div class="progress-bar-wrap">
   <div class="progress-label"><span class="progress-text">Fortschritt</span><span class="progress-count" id="count">0 / 17</span></div>
@@ -95,30 +105,62 @@
 </div>
 <script>
   const STORAGE_KEY = 'proscaling-todo-state';
+  let currentFilter = 'all';
+
   function updateProgress() {
-    const items = document.querySelectorAll('.todo-item');
-    const done = document.querySelectorAll('.todo-item.done').length;
-    document.getElementById('count').textContent = done + ' / ' + items.length;
-    document.getElementById('fill').style.width = (done / items.length * 100) + '%';
+    const visible = [...document.querySelectorAll('.todo-item')].filter(el => !el.classList.contains('hidden'));
+    const done = visible.filter(el => el.classList.contains('done')).length;
+    document.getElementById('count').textContent = done + ' / ' + visible.length;
+    document.getElementById('fill').style.width = visible.length ? (done / visible.length * 100) + '%' : '0%';
   }
+
+  function applyFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.todo-item').forEach(el => {
+      const owner = el.dataset.owner;
+      const show = filter === 'all' || owner === filter || owner === 'both';
+      el.classList.toggle('hidden', !show);
+    });
+    document.querySelectorAll('.phase').forEach(phase => {
+      const items = phase.querySelectorAll('.todo-item');
+      const allHidden = [...items].every(el => el.classList.contains('hidden'));
+      phase.style.display = allHidden ? 'none' : '';
+    });
+    document.querySelectorAll('.divider').forEach((div, i) => {
+      const phases = document.querySelectorAll('.phase');
+      const prev = phases[i]; const next = phases[i + 1];
+      const prevHidden = prev && prev.style.display === 'none';
+      const nextHidden = next && next.style.display === 'none';
+      div.style.display = (prevHidden || nextHidden) ? 'none' : '';
+    });
+    updateProgress();
+  }
+
+  function setFilter(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(filter);
+    localStorage.setItem('proscaling-filter', filter);
+  }
+
   function saveState() {
     const items = document.querySelectorAll('.todo-item');
     const state = Array.from(items).map(el => el.classList.contains('done'));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
+
   function loadState() {
     try {
       const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      const items = document.querySelectorAll('.todo-item');
-      items.forEach((el, i) => { if (state[i]) el.classList.add('done'); });
+      document.querySelectorAll('.todo-item').forEach((el, i) => { if (state[i]) el.classList.add('done'); });
     } catch(e) {}
-    updateProgress();
+    const savedFilter = localStorage.getItem('proscaling-filter') || 'all';
+    const btn = [...document.querySelectorAll('.filter-btn')].find(b => b.getAttribute('onclick').includes("'" + savedFilter + "'"));
+    if (btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    applyFilter(savedFilter);
   }
-  function toggle(el) {
-    el.classList.toggle('done');
-    saveState();
-    updateProgress();
-  }
+
+  function toggle(el) { el.classList.toggle('done'); saveState(); updateProgress(); }
   window.addEventListener('DOMContentLoaded', loadState);
 </script>
 </body>
